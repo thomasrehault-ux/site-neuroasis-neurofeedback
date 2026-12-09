@@ -144,6 +144,7 @@ const faqJsonLd = JSON.stringify({
     />
   </Fragment>
 
+  <a class="skip-to-content" href="#contenu">Aller au contenu</a>
   <nav id="navbar" role="navigation" aria-label="Navigation principale">
     <a href={`${basePath}/`} class="nav-logo" aria-label="NeurOasis – Accueil">Neur<span>Oasis</span></a>
     <ul class="nav-links">
@@ -157,9 +158,11 @@ const faqJsonLd = JSON.stringify({
         <a href="#booking" class="nav-cta">Prendre RDV</a>
       </li>
     </ul>
+    <a class="mobile-booking" href="#booking">Rendez-vous</a>
   </nav>
 
-  <header id="hero" role="banner">
+  <main id="contenu" tabindex="-1">
+  <header id="hero">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="rays" aria-hidden="true">
       <div class="ray"></div><div class="ray"></div><div class="ray"></div>
@@ -184,9 +187,9 @@ const faqJsonLd = JSON.stringify({
     </div>
     <div id="particles" aria-hidden="true"></div>
     <div class="hero-content">
-      <p class="hero-eyebrow">NeurOptimal® · Nantes & Clisson</p>
+      <p class="hero-eyebrow">NeurOasis · NeurOptimal®</p>
       <h1 class="hero-title">
-        Retrouvez<br /><em>sérénité, bien-être</em><br />et performance<br />naturellement
+        Le neurofeedback<br /><em>à Nantes et à Clisson</em>
       </h1>
       <p class="hero-sub">
         En soutenant les capacités naturelles d'auto-régulation du cerveau, NeurOptimal® favorise un
@@ -650,6 +653,8 @@ const faqJsonLd = JSON.stringify({
     </div>
   </section>
 
+  </main>
+
   <footer role="contentinfo">
     <div class="footer-logo">Neur<span>Oasis</span></div>
     <p class="footer-tagline">NeurOptimal® · Nantes & Clisson</p>
@@ -735,6 +740,13 @@ const faqJsonLd = JSON.stringify({
   </script>
 
   <style is:global>
+    .skip-to-content { position: fixed; top: .65rem; left: .65rem; z-index: 110; transform: translateY(calc(-100% - 1rem)); padding: .65rem 1rem; border-radius: .25rem; background: var(--cream); color: var(--forest-deep); text-decoration: underline; }
+    .skip-to-content:focus { transform: none; outline: 2px solid var(--forest-deep); outline-offset: 2px; }
+    .mobile-booking { display: none; }
+    @media (max-width: 900px) {
+      .mobile-booking { display: inline-flex; min-height: 44px; align-items: center; padding-inline: .8rem; color: var(--cream); background: var(--forest-deep); border: 1px solid var(--sage); border-radius: .25rem; text-decoration: none; font-size: .88rem; }
+      .mobile-booking:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+    }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --forest-deep: #1a2e1e; --forest-mid: #2d4a32; --forest-light: #4a7a52;
